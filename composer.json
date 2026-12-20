@@ -1,0 +1,53 @@
+{
+    "name": "tkotosz/phpstan-extra-rules",
+    "description": "PHPStan rules the strict rules don't have: value objects compared with equals(), not ===, and no object as a constructor parameter's default",
+    "type": "phpstan-extension",
+    "keywords": [
+        "phpstan",
+        "static analysis",
+        "rules",
+        "value objects",
+        "dependency injection"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": ">=8.4",
+        "phpstan/phpstan": "^2.3"
+    },
+    "require-dev": {
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^13.5",
+        "slevomat/coding-standard": "^8.32",
+        "squizlabs/php_codesniffer": "^4.0",
+        "thecodingmachine/phpstan-safe-rule": "^1.5",
+        "thecodingmachine/safe": "^3.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tkotosz\\PHPStan\\ExtraRules\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tkotosz\\PHPStan\\ExtraRules\\Tests\\": "tests/"
+        },
+        "classmap": [
+            "tests/data/"
+        ]
+    },
+    "extra": {
+        "phpstan": {
+            "includes": [
+                "extension.neon"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": false
+        }
+    }
+}

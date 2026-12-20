@@ -1,0 +1,18 @@
+{
+    // Mutation testing: `infection` changes src/ in small ways and checks that a test fails.
+    // When mutants are left that no test can tell apart, say here why.
+    "source": {
+        "directories": ["src"]
+    },
+    "minCoveredMsi": 95,
+    "mutators": {
+        "@default": true,
+        // A parameter's variable is a Variable with a string name in any code that parses: the
+        // fallback name for anything else can't be reached, so neither can this condition's mutant.
+        "LogicalAnd": {
+            "ignoreSourceCodeByRegex": [
+                "\\$name = \\$parameter->var instanceof Variable && is_string\\(\\$parameter->var->name\\)"
+            ]
+        }
+    }
+}

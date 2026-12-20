@@ -1,0 +1,4 @@
+parameters:
+    extraRules:
+        allRules: false
+        equalsNotIdentity: true

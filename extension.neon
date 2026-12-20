@@ -1,0 +1,29 @@
+# Rules that PHPStan, its strict rules and the usual extensions don't have. Every rule is on; turn
+# one off with its switch set to false, or all of them with allRules: false (and the ones wanted
+# back set to true). Picked up by phpstan/extension-installer, or included by hand.
+parameters:
+    extraRules:
+        allRules: true
+        # value objects (an equals() method) compared with equals(), not === or !==
+        equalsNotIdentity: %extraRules.allRules%
+        # no constructor parameter defaulting to a new object: every dependency is required
+        constructorObjectDefault: %extraRules.allRules%
+
+parametersSchema:
+    extraRules: structure([
+        allRules: bool(),
+        equalsNotIdentity: bool(),
+        constructorObjectDefault: bool()
+    ])
+
+conditionalTags:
+    Tkotosz\PHPStan\ExtraRules\EqualsNotIdentityRule:
+        phpstan.rules.rule: %extraRules.equalsNotIdentity%
+    Tkotosz\PHPStan\ExtraRules\ConstructorObjectDefaultRule:
+        phpstan.rules.rule: %extraRules.constructorObjectDefault%
+
+services:
+    -
+        class: Tkotosz\PHPStan\ExtraRules\EqualsNotIdentityRule
+    -
+        class: Tkotosz\PHPStan\ExtraRules\ConstructorObjectDefaultRule
